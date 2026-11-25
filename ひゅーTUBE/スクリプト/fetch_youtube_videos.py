@@ -9,9 +9,22 @@ import re
 import os
 
 # ===== 設定 =====
-API_KEY    = "AIzaSyAk1EgHiFd04a6rnzRIan70mlXXe1OdYcs"  # ここにAPIキーを貼る
+HERE       = os.path.dirname(os.path.abspath(__file__))
+KEY_FILE   = os.path.join(HERE, "youtube_api_key.txt")  # APIキーはこのファイルに1行で保存（Git管理外）
 CHANNEL_ID = "UCjnunAiNb_t-XcirCqn7K3A"
-OUTPUT     = r"C:\Users\tokyo\OneDrive\デスクトップ\AI作業場\ひゅーTUBE\ONESHOT_動画ごとショート案管理.xlsx"
+OUTPUT     = os.path.join(HERE, "..", "ONESHOT_動画ごとショート案管理.xlsx")
+
+
+def load_api_key():
+    """環境変数 YOUTUBE_API_KEY → youtube_api_key.txt の順で探す"""
+    key = os.environ.get("YOUTUBE_API_KEY", "").strip()
+    if not key and os.path.exists(KEY_FILE):
+        with open(KEY_FILE, encoding="utf-8") as f:
+            key = f.read().strip()
+    return key
+
+
+API_KEY = load_api_key()
 
 
 def get_all_videos(api_key, channel_id):
@@ -135,7 +148,7 @@ def update_excel(videos):
 
 def main():
     if not API_KEY:
-        print("[エラー] API_KEY が設定されていません。スクリプトを開いてAPI_KEYを入力してください。")
+        print("[エラー] API_KEY が設定されていません。youtube_api_key.txt にAPIキーを1行で保存してください。")
         return
 
     print("YouTube から動画一覧を取得中...")

@@ -441,7 +441,8 @@ c.fill = fill(C_LGRAY); c.font = fnt(8, italic=True, color="888888")
 c.alignment = aln(); ws3.row_dimensions[rp].height = 16
 
 # ─────────────────────────────────────────────────
-out = r"C:\Users\tokyo\OneDrive\デスクトップ\AI作業場\ひゅーTUBE\野球成績管理\baseball_youtube_system.xlsx"
+import os
+out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "baseball_youtube_system.xlsx")
 wb.save(out)
 print("OK saved: " + out)
 print("sheets: " + str([s.title for s in wb.worksheets]))
